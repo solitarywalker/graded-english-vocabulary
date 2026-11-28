@@ -1,6 +1,6 @@
-# 品詞にかかわらず許可する語の一覧（チェッカーの誤判定を直すためのもの）。
+# Words allowed whatever their part of speech, to correct the word check's mistakes.
 #
-# 会話の中でチェッカーが誤って範囲外と判定した語を、ここに追加する。
-# CEFR-J A1〜B1 で許可される語は重ねて入れない（2026-11-17、ユーザーの判断）。
+# Add a word here when the check wrongly treats it as outside the range in a conversation.
+# Words the CEFR-J A1 to B1 already allows are not added.
 #
-# 形式：1行に1語。"#" 以降はコメント（見つけた日・場面・理由を書いておく）。
+# Format: one word per line. Anything after "#" is a comment (write when and where the word was found, and why).

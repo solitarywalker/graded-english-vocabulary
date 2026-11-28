@@ -1,8 +1,8 @@
-## NGSL 外の動詞・形容詞・副詞と関連しているため、語彙チェックで範囲外とする名詞の一覧。
-## 形式：名詞,関連する NGSL 外の語（空白区切り）
-## tools/Tell.DataBuilder で生成。手で編集しないこと。CEFR-J の A1〜B1 の語は、この一覧にあっても許可する。
-## 元データ：NGSL 1.2（CC BY-SA 4.0）、Open English WordNet 2025（CC BY 4.0）
-## このファイルのライセンス：CC BY-SA 4.0
+## Nouns treated as outside the range because they are related to verbs, adjectives or adverbs outside NGSL.
+## Format: noun,related words outside NGSL (separated by spaces)
+## Made by tools/GradedEnglish.VocabularyBuilder. Do not edit by hand. Words of the CEFR-J A1 to B1 are allowed even when they are in this list.
+## Sources: NGSL 1.2 (CC BY-SA 4.0), Open English WordNet 2025 (CC BY 4.0)
+## License of this file: CC BY-SA 4.0
 abasement,abase
 abashment,abash
 abasia,abasic abatic

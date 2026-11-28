@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-易しい英語の語彙の範囲を決める語の一覧である。NGSL 1.2、CEFR-J Wordlist の A1〜B1 の語、それらから作った一覧を置いている。
+易しい英語の語彙の範囲を決める語の一覧である。NGSL 1.2、CEFR-J Wordlist の A1〜B1 の語、それらから作った一覧と、作った一覧の元データと作るプログラムを置いている。
 語のチェッカーがこれらのファイルを読み、どれかに入っている語を範囲の内とする。アプリはタグを付けた版からファイルをダウンロードし、
 ファイルごとに SHA-256 を確かめるので、打ったタグの中身は変えない。
 
@@ -26,18 +26,33 @@
 | `ngsl/NGSL_12_lemmatized_for_teaching.csv` | NGSL 1.2 の教育用。よく使われる活用形だけ |
 | `ngsl/SUP_lemmatized.csv` | NGSL の補足リスト（曜日・月・数詞など52語） |
 | `cefrj/cefrj-vocabulary-profile-1.5.csv` | CEFR-J Wordlist 1.5。見出し語・品詞・CEFR の段階（A1〜B2） |
-| `generated/excluded_nouns.csv` | NGSL 外の動詞・形容詞・副詞から派生しているため範囲の外とする名詞（約10,000語）と、関連する語。Open English WordNet 2025 の派生の関係から作った |
+| `generated/excluded_nouns.csv` | NGSL 外の名詞のうち、NGSL 外の動詞・形容詞・副詞と関係があるため範囲の外とするもの（約10,000語）と、関係のある語。関係は Open English WordNet 2025 の derivation と pertainym。同じ形の語（名詞の hike と動詞の hike）と、名詞どうしの関係は数えない |
 | `generated/country_adjectives.txt` | 国・地域の形容詞（Chinese・Kenyan など324語）。英語版 Wikipedia の記事「List of adjectival and demonymic forms for countries and nations」（版 1384750644）の表の Adjectivals の列の値を、1語ずつに分けたもの（South African は South と African） |
 | `vocabulary/allowed_words.txt` | チェッカーの誤りを直すため、品詞にかかわらず許す語。手で直す |
+| `wordnet/english-wordnet-2025.xml.gz` | Open English WordNet 2025（約11MB）。`generated/excluded_nouns.csv` の元データ。https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition から取った（2026-11-14 に取得） |
+| `wikipedia/List_of_adjectival_and_demonymic_forms_for_countries_and_nations-1384750644.html` | 英語版 Wikipedia の記事の版 1384750644 の HTML。`generated/country_adjectives.txt` の元データ（2026-11-27 に1回だけ取得） |
+| `tools/GradedEnglish.VocabularyBuilder/` | `generated/` の2つのファイルを作るプログラム |
 
-ファイルの頭のコメントは日本語で書いている。
+アプリがダウンロードするのは語の一覧だけで、元データとプログラムは取らない。
+
+## 一覧を作り直す
+
+.NET 10 SDK を入れて、リポジトリのルートで次を実行する。
+
+```
+dotnet run --project tools/GradedEnglish.VocabularyBuilder
+```
+
+上の元データから `generated/excluded_nouns.csv` と `generated/country_adjectives.txt` を書き出す。毎回同じ結果になるので、
+元データかプログラムを変えないかぎり、`git status` に差分は出ない。
 
 ## 元のリストの写しを置いている理由
 
 チェッカーは、ダウンロードしたファイルを、データを作ったときの SHA-256 と照らし合わせる。元のサイトから直接ダウンロードすると、
 そちらでファイルが差し替えられたとき（版の更新や綴りの手直しなど）にハッシュが合わなくなり、新しくインストールした人がダウンロードを
 終えられなくなる。差し替えられたリストは、そこから作ったデータとも食い違う。ここに置いているのは、データを作ったときのファイルで、
-中身は変えていない。
+中身は変えていない。作った一覧の元データも、同じ理由で置いている。元のサイトで差し替えられたり、配布が止まったりしても、
+一覧を作り直して確かめられるようにするためである。
 
 CEFR-J Wordlist の利用条件には、再配布してよいかが書かれていない。写しを置いているのは上の理由のためだけである。
 権利者から求められたら、すぐに取り下げる。
@@ -51,6 +66,9 @@ CEFR-J Wordlist の利用条件には、再配布してよいかが書かれて�
 | `generated/excluded_nouns.csv` | CC BY-SA 4.0 | NGSL 1.2 と Open English WordNet 2025（McCrae, J. P., et al.、CC BY 4.0、https://github.com/globalwordnet/english-wordnet）から作った。NGSL を加工したものなので、同じライセンスにする |
 | `generated/country_adjectives.txt` | CC BY-SA 4.0 | https://en.wikipedia.org/wiki/List_of_adjectival_and_demonymic_forms_for_countries_and_nations の表から作った（版 1384750644、Wikipedia の寄稿者による。執筆者はページの履歴に載っている） |
 | `vocabulary/allowed_words.txt` | CC BY-SA 4.0 | solitarywalker が作った |
+| Open English WordNet 2025（`wordnet/`） | CC BY 4.0 | McCrae, J. P., et al. Open English WordNet. https://github.com/globalwordnet/english-wordnet |
+| Wikipedia の記事（`wikipedia/`） | CC BY-SA 4.0 | Wikipedia の寄稿者。https://en.wikipedia.org/wiki/List_of_adjectival_and_demonymic_forms_for_countries_and_nations （版 1384750644、執筆者はページの履歴に載っている） |
+| `tools/` | MIT License（`tools/LICENSE`） | solitarywalker が作った |
 
 CC BY-SA 4.0：https://creativecommons.org/licenses/by-sa/4.0/
 
@@ -61,4 +79,4 @@ CC BY-SA 4.0：https://creativecommons.org/licenses/by-sa/4.0/
 
 ## AI で作ったもの
 
-この README と `README_JP.md` は、AI（Claude）の助けを借りて書いた。AI を使ったコミットには `Co-Authored-By` の行を付けている。
+この README と `README_JP.md`、`tools/` のプログラム、ファイルの頭のコメントは、AI（Claude）の助けを借りて書いた。AI を使ったコミットには `Co-Authored-By` の行を付けている。
