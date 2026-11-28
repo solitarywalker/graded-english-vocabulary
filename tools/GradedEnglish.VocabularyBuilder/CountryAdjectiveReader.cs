@@ -9,7 +9,7 @@ namespace GradedEnglish.VocabularyBuilder;
 /// "List of adjectival and demonymic forms for countries and nations" (wikipedia/).
 /// </summary>
 /// <remarks>
-/// The word check compares one word at a time, so an adjective of more than one word (South African) is split into words.
+/// The word check (WordChecker in graded-english-distill) compares one word at a time, so an adjective of more than one word (South African) is split into words.
 /// Only words that start with a capital letter and that the check picks up as one word (letters, possibly joined by
 /// apostrophes or hyphens) are returned. Footnotes (sup) and the notes inside a cell (words in lower case) are left out.
 /// </remarks>

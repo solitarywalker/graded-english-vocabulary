@@ -1,4 +1,4 @@
-## Country and regional adjectives. The word check allows them, whatever their part of speech, in this form (starting with a capital letter).
+## Country and regional adjectives. The word check of graded-english-distill allows them, whatever their part of speech, in this form (starting with a capital letter).
 ## Format: one word per line. Adjectives of more than one word (South African) are split into words. Made by tools/GradedEnglish.VocabularyBuilder.
 ## Source: the Adjectivals column of the table of the English Wikipedia article "List of adjectival and demonymic forms for countries and nations",
 ## revision 1384750644 (Wikipedia contributors, CC BY-SA 4.0). License: CC BY-SA 4.0

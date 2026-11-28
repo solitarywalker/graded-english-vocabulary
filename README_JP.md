@@ -3,8 +3,9 @@
 [English](README.md)
 
 易しい英語の語彙の範囲を決める語の一覧である。NGSL 1.2、CEFR-J Wordlist の A1〜B1 の語、それらから作った一覧と、作った一覧の元データと作るプログラムを置いている。
-語のチェッカーがこれらのファイルを読み、どれかに入っている語を範囲の内とする。アプリはタグを付けた版からファイルをダウンロードし、
-ファイルごとに SHA-256 を確かめるので、打ったタグの中身は変えない。
+モデルに易しい英語を話させるための会話を作る [graded-english-distill](https://github.com/solitarywalker/graded-english-distill) が、この一覧を使う。その語のチェック（`WordChecker`）がファイルを読み、
+先生の返答を範囲の内の語に収める。ファイルはこのリポジトリのタグを付けた版からダウンロードし、ファイルごとに SHA-256 を確かめるので、
+打ったタグの中身は変えない。
 
 このリポジトリは、NGSL と CEFR-J Wordlist の作者とは関係がなく、推薦や公認を受けたものでもない。
 
@@ -28,12 +29,12 @@
 | `cefrj/cefrj-vocabulary-profile-1.5.csv` | CEFR-J Wordlist 1.5。見出し語・品詞・CEFR の段階（A1〜B2） |
 | `generated/excluded_nouns.csv` | NGSL 外の名詞のうち、NGSL 外の動詞・形容詞・副詞と関係があるため範囲の外とするもの（約10,000語）と、関係のある語。関係は Open English WordNet 2025 の derivation と pertainym。同じ形の語（名詞の hike と動詞の hike）と、名詞どうしの関係は数えない |
 | `generated/country_adjectives.txt` | 国・地域の形容詞（Chinese・Kenyan など324語）。英語版 Wikipedia の記事「List of adjectival and demonymic forms for countries and nations」（版 1384750644）の表の Adjectivals の列の値を、1語ずつに分けたもの（South African は South と African） |
-| `vocabulary/allowed_words.txt` | チェッカーの誤りを直すため、品詞にかかわらず許す語。手で直す |
+| `vocabulary/allowed_words.txt` | 語のチェックの誤り（品詞の取り違えなど）を直すため、品詞にかかわらず許す語。手で直す |
 | `wordnet/english-wordnet-2025.xml.gz` | Open English WordNet 2025（約11MB）。`generated/excluded_nouns.csv` の元データ。https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition から取った（2026-11-14 に取得） |
 | `wikipedia/List_of_adjectival_and_demonymic_forms_for_countries_and_nations-1384750644.html` | 英語版 Wikipedia の記事の版 1384750644 の HTML。`generated/country_adjectives.txt` の元データ（2026-11-27 に1回だけ取得） |
 | `tools/GradedEnglish.VocabularyBuilder/` | `generated/` の2つのファイルを作るプログラム |
 
-アプリがダウンロードするのは語の一覧だけで、元データとプログラムは取らない。
+graded-english-distill がダウンロードするのは語の一覧だけで、元データとプログラムは取らない。
 
 ## 一覧を作り直す
 
@@ -48,9 +49,8 @@ dotnet run --project tools/GradedEnglish.VocabularyBuilder
 
 ## 元のリストの写しを置いている理由
 
-チェッカーは、ダウンロードしたファイルを、データを作ったときの SHA-256 と照らし合わせる。元のサイトから直接ダウンロードすると、
-そちらでファイルが差し替えられたとき（版の更新や綴りの手直しなど）にハッシュが合わなくなり、新しくインストールした人がダウンロードを
-終えられなくなる。差し替えられたリストは、そこから作ったデータとも食い違う。ここに置いているのは、データを作ったときのファイルで、
+graded-english-distill は、ダウンロードしたファイルを、ファイルの一覧にある SHA-256 と照らし合わせる。元のサイトから直接ダウンロードすると、
+そちらでファイルが差し替えられたとき（版の更新や綴りの手直しなど）にハッシュが合わなくなり、ダウンロードが通らなくなる。差し替えられたリストは、そこから作ったデータとも食い違う。ここに置いているのは、データを作ったときのファイルで、
 中身は変えていない。作った一覧の元データも、同じ理由で置いている。元のサイトで差し替えられたり、配布が止まったりしても、
 一覧を作り直して確かめられるようにするためである。
 
@@ -74,7 +74,7 @@ CC BY-SA 4.0：https://creativecommons.org/licenses/by-sa/4.0/
 
 ## 版
 
-版ごとにタグ（`v1`、`v2` …）を打つ。アプリはダウンロードするタグのファイルの SHA-256 を持っているので、打ったタグの中身は変えない。
+版ごとにタグ（`v1`、`v2` …）を打つ。一覧を使うプログラムは、ダウンロードするタグのファイルの SHA-256 を持っているので、打ったタグの中身は変えない。
 どれかのファイルを変えたら、新しいタグとして出す。
 
 ## AI で作ったもの

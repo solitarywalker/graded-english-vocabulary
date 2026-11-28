@@ -19,7 +19,7 @@ var ngsl = NgslWordList.Load(ngslLists.Select(name => Path.Combine(root, "ngsl",
 Console.WriteLine($"Reading WordNet: {wordNetPath}");
 var derivations = WordNetReader.ReadDerivations(wordNetPath);
 
-// Only the forms the word check picks up as one word (letters, possibly joined by hyphens)
+// Only the forms the word check (WordChecker in graded-english-distill) picks up as one word (letters, possibly joined by hyphens)
 var singleWord = new Regex(@"^[a-z]+(-[a-z]+)*$");
 
 // Nouns outside NGSL that are related to verbs, adjectives or adverbs outside NGSL.
@@ -66,7 +66,7 @@ var countryAdjectives = countryWords.Order(StringComparer.Ordinal).ToList();
 using (var writer = new StreamWriter(Path.Combine(generatedDirectory, "country_adjectives.txt")))
 {
     writer.NewLine = "\n";
-    writer.WriteLine("## Country and regional adjectives. The word check allows them, whatever their part of speech, in this form (starting with a capital letter).");
+    writer.WriteLine("## Country and regional adjectives. The word check of graded-english-distill allows them, whatever their part of speech, in this form (starting with a capital letter).");
     writer.WriteLine("## Format: one word per line. Adjectives of more than one word (South African) are split into words. Made by tools/GradedEnglish.VocabularyBuilder.");
     writer.WriteLine("## Source: the Adjectivals column of the table of the English Wikipedia article \"List of adjectival and demonymic forms for countries and nations\",");
     writer.WriteLine("## revision 1384750644 (Wikipedia contributors, CC BY-SA 4.0). License: CC BY-SA 4.0");

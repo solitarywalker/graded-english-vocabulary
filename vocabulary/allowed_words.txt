@@ -1,6 +1,6 @@
-# Words allowed whatever their part of speech, to correct the word check's mistakes.
+# Words allowed whatever their part of speech, to correct the mistakes of the word check of graded-english-distill.
 #
-# Add a word here when the check wrongly treats it as outside the range in a conversation.
+# Add a word here when that check wrongly treats it as outside the range in a conversation.
 # Words the CEFR-J A1 to B1 already allows are not added.
 #
 # Format: one word per line. Anything after "#" is a comment (write when and where the word was found, and why).
